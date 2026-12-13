@@ -29,3 +29,7 @@ select = ["E", "F", "W", "N", "UP", "B"]
 "examples/*.py" = ["E402"]
 "src/gst_camera/__init__.py" = ["E402"]
 "src/gst_camera/wayland.py" = ["E402"]
+
+[tool.pytest.ini_options]
+log_cli = true
+log_cli_level = "INFO"
