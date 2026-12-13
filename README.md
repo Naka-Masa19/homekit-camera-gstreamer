@@ -77,6 +77,13 @@ pip3 install -U homekit-camera-gstreamer
 
 > The GStreamer will be downloaded automatically from [PyPI](https://pypi.org/project/gstreamer-meta/). The first startup may take some time.
 
+## Sharing a Camera Source (Optional)
+When streaming simultaneously to multiple HomeKit clients from a camera connected directly to the server (such as a USB camera, built-in camera, or Raspberry Pi Camera Module), the camera must support simultaneous access. Use the following method for each operating system:
+
+| Linux | macOS | Windows |
+|---|---|---|
+| PipeWire | Built-in OS feature | [Windows 11, version 24H2 or later](https://support.microsoft.com/en-us/windows/hardware/camera/manage-cameras-with-camera-settings-in-windows-11#advanced-camera-options) |
+
 ## Configuration Example (Camera via PipeWire)
 
 ### 1. Install PipeWire

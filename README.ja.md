@@ -77,6 +77,13 @@ pip3 install -U homekit-camera-gstreamer
 ```
 > GStreamer本体は[PyPI](https://pypi.org/project/gstreamer-meta/)から自動ダウンロードされます。初回起動時、時間がかかることがあります。
 
+## カメラソースの共有について (任意)
+サーバーに直接接続されたカメラ (USBカメラ、内蔵カメラ、Raspberry Pi Camera Moduleなど) を用いて複数のHomeKitクライアントへ同時にストリーミングを行う場合、カメラへの同時アクセスが必要です。そのため、OSごとに以下の方法を使用します。
+
+|Linux|macOS|Windows|
+|---|---|---|
+|PipeWire|OS標準の機能|[Windows 11 バージョン24H2以降](https://support.microsoft.com/ja-jp/windows/hardware/camera/manage-cameras-with-camera-settings-in-windows-11#advanced-camera-options)|
+
 ## 構成例 (PipeWire経由のカメラ)
 
 ### 1. PipeWireのインストール
