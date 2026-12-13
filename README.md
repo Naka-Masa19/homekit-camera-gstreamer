@@ -36,11 +36,10 @@ It can use Raspberry Pi Camera Modules, USB/webcams, PipeWire, and network strea
 
 ## Requirements
 ### Python
-- Linux: Python 3.10 or later
-- macOS and Windows: Python 3.12 or later
+- Version 3.11 or later
 ### GStreamer
-- GStreamer 1.22.0 or later
-- GStreamer plugins: Good Plugins and Bad Plugins
+- Version 1.22.0 or later
+- Plugins: Good Plugins and Bad Plugins
 
 ## Tested Environments
 - Raspberry Pi

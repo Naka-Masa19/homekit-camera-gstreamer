@@ -1,10 +1,10 @@
 [project]
 name = "homekit-camera-gstreamer"
 version = "1.2"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 dependencies = [
     "HAP-Python>=5.2.0",
-    "gstreamer-meta>=1.28.0; sys_platform == 'darwin' or sys_platform == 'win32'",
+    "gstreamer-meta>=1.28.10; sys_platform == 'darwin' or sys_platform == 'win32'",
 ]
 license =  { file = "LICENSE" }
 readme = "README.md"
@@ -19,7 +19,7 @@ requires = ["setuptools>=61.0"]
 build-backend = "setuptools.build_meta"
 
 [tool.ruff]
-target-version = "py310"
+target-version = "py311"
 line-length = 130
 
 [tool.ruff.lint]
@@ -28,3 +28,4 @@ select = ["E", "F", "W", "N", "UP", "B"]
 [tool.ruff.lint.per-file-ignores]
 "examples/*.py" = ["E402"]
 "src/gst_camera/__init__.py" = ["E402"]
+"src/gst_camera/wayland.py" = ["E402"]

@@ -37,11 +37,10 @@ Raspberry Pi Camera Module や USB／Web カメラ、PipeWire、ネットワー�
 
 ## 動作要件
 ### Python
-- Linux：Python 3.10 以降
-- macOS / Windows：Python 3.12 以降
+- バージョン 3.11 以降
 ### GStreamer
-- GStreamer 1.22.0 以降
-- GStreamer プラグイン：Good Plugins、Bad Plugins
+- バージョン 1.22.0 以降
+- プラグイン：Good Plugins、Bad Plugins
 
 ## 動作確認済みの環境
 - Raspberry Pi

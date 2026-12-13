@@ -14,7 +14,7 @@ jobs:
       image: debian:${{ matrix.debian-version }}
 
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       - name: Update packuage list
         run: apt-get update

@@ -2,7 +2,7 @@ from gi import require_versions
 
 require_versions({"Xdp": "1.0"})
 
-from gi.repository import Xdp, GLib, Gst  # type: ignore  # noqa: E402
+from gi.repository import Xdp, GLib, Gst  # type: ignore
 
 
 class ScreenCapture:
@@ -36,7 +36,7 @@ class ScreenCapture:
     def __call__(self, *args, **kwds):
         bin = Gst.Bin.new()
         pipewire = bin.make_and_add("pipewiresrc")
-        pipewire.set_properties(fd=self.session.open_pipewire_remote(), path=self.path)
+        pipewire.set_properties(fd=self.session.open_pipewire_remote(), path=self.path, use_bufferpool=False)
 
         capsfilter = bin.make_and_add("capsfilter")
         caps = Gst.Caps.new_empty_simple("video/x-raw")
