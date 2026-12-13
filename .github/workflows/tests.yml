@@ -3,7 +3,7 @@ name: Tests (Debian)
 on: [push, pull_request]
 
 jobs:
-  test:
+  Debian:
     strategy:
       fail-fast: false
       matrix:
@@ -16,7 +16,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Update packuage list
+      - name: Update package list
         run: apt-get update
 
       - name: Install dependencies
@@ -24,6 +24,28 @@ jobs:
 
       - name: Install module
         run: pip install . --break-system-packages
+
+      - name: Test module
+        run: pytest
+
+  PyPI:
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+        os: [macos-latest, windows-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install module
+        run: pip install . pytest-asyncio
 
       - name: Test module
         run: pytest

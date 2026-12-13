@@ -2,8 +2,7 @@
 
 [日本語](https://github.com/Naka-Masa19/homekit-camera-gstreamer/blob/main/README.ja.md)
 
-[![Tests (Debian)](https://github.com/Naka-Masa19/homekit-camera-gstreamer/actions/workflows/tests-linux.yml/badge.svg)](https://github.com/Naka-Masa19/homekit-camera-gstreamer/actions/workflows/tests-linux.yml)
-[![Tests (macOS)](https://github.com/Naka-Masa19/homekit-camera-gstreamer/actions/workflows/tests-macos.yml/badge.svg)](https://github.com/Naka-Masa19/homekit-camera-gstreamer/actions/workflows/tests-macos.yml)
+[![Tests](https://github.com/Naka-Masa19/homekit-camera-gstreamer/actions/workflows/tests.yml/badge.svg)](https://github.com/Naka-Masa19/homekit-camera-gstreamer/actions/workflows/tests.yml)
 [![Lint](https://github.com/Naka-Masa19/homekit-camera-gstreamer/actions/workflows/lint.yml/badge.svg)](https://github.com/Naka-Masa19/homekit-camera-gstreamer/actions/workflows/lint.yml)
 
 This Python library exposes GStreamer video sources as HomeKit cameras in Apple Home.
