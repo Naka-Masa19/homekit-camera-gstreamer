@@ -1,4 +1,4 @@
-name: Tests (Debian)
+name: Tests
 
 on: [push, pull_request]
 
@@ -33,9 +33,9 @@ jobs:
       fail-fast: false
       matrix:
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
-        os: [macos-latest, windows-latest]
+        os: [macos, windows]
 
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}-latest
 
     steps:
       - uses: actions/checkout@v7

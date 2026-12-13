@@ -1,6 +1,5 @@
 from gst_camera.streaming import StreamingSession
 from gi.repository import Gst  # type:ignore
-from time import sleep
 from secrets import token_bytes
 from base64 import b64encode
 import logging
@@ -44,7 +43,5 @@ async def test_videostreaming():
         lambda: Gst.parse_bin_from_description("videotestsrc", True), config, None, Gst.Structure.new_empty("a"), False
     )
     assert await streaming.start_stream()
-    sleep(1)
     assert await streaming.reconfigure_stream(config)
-    sleep(1)
     streaming.stop_stream()
