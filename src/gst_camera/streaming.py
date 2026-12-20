@@ -31,6 +31,7 @@ class StreamingSession:
     ):
         self.pipeline = Gst.Pipeline.new()
         self._bus = self.pipeline.get_bus()
+        self._bus.set_sync_handler(self._on_stream_bus_message, None)
         self._stream_config = stream_config
         self._pre_encoder_format = pre_encoder_format
         self._encoder_properties = encoder_properties
@@ -62,6 +63,9 @@ class StreamingSession:
         sink.set_properties(sync=False, host=stream_config["address"], port=stream_config["v_port"])
 
         Gst.Element.link_many(self._src, self._enc, self._rtppay, srtp, sink)
+
+    def _on_stream_bus_message(self, bus: Gst.Bus, message: Gst.Message, user_data) -> Gst.BusSyncReply:
+        return Gst.BusSyncReply.DROP
 
     def _init_encodebin(self):
         self._enc: Gst.Bin = self.pipeline.make_and_add("encodebin")
@@ -129,8 +133,6 @@ class StreamingSession:
         loop = asyncio.get_running_loop()
         future = loop.create_future()
         self._src_pad.add_probe(Gst.PadProbeType.BLOCK_DOWNSTREAM, self._reinit_encodebin, loop, future)
-        while self._bus.pop():
-            pass
         return await future
 
     def stop_stream(self):

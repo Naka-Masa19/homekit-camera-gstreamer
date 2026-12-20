@@ -36,6 +36,7 @@ class GstCamera(camera.Camera):
         self._src = (lambda: Gst.parse_bin_from_description(f"{source} ! identity", True)) if isinstance(source, str) else source
         self._snapshot_pipeline = Gst.Pipeline.new()
         self._snapshot_bus = self._snapshot_pipeline.get_bus()
+        self._snapshot_bus.set_sync_handler(self._on_snapshot_bus_message, None)
         self.ignore_reconfig = False
         self.ignore_h264_level = False
         self.pre_encoder_format = None
@@ -124,9 +125,10 @@ class GstCamera(camera.Camera):
         logger.info(f"[{session_info['id']}] Stopping stream")
         session_info["streaming_instance"].stop_stream()
 
+    def _on_snapshot_bus_message(self, bus: Gst.Bus, message: Gst.Message, user_data) -> Gst.BusSyncReply:
+        return Gst.BusSyncReply.DROP
+
     def get_snapshot(self, info):
-        while self._snapshot_bus.pop():
-            pass
         caps = Gst.Caps.new_empty_simple("video/x-raw")
         caps.set_value("width", info["image-width"])
         caps.set_value("height", info["image-height"])
